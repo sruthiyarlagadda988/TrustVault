@@ -1,0 +1,30 @@
+# Dependencies and build output
+node_modules/
+frontend/dist/
+backend/dist/
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+
+# Private uploaded documents
+backend/storage/
+storage/
+
+# Logs and test output
+*.log
+npm-debug.log*
+coverage/
+backend/logs/
+backend/**/logs/
+
+# Browser capture artifacts
+frontend/public/image.html
+frontend/public/image_files/
+
+# Editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
