@@ -22,6 +22,8 @@ backend/**/logs/
 # Browser capture artifacts
 frontend/public/image.html
 frontend/public/image_files/
+frontend/public/*.html
+frontend/public/*_files/
 
 # Editor and operating-system files
 .vscode/

@@ -13,7 +13,8 @@
     linear-gradient(132deg, #06142c 0%, #0a2650 52%, #07162f 100%);
 }
 
-.app-shell::before {
+.app-shell::before,
+.auth-page::before {
   position: absolute;
   inset: 0;
   z-index: 0;
@@ -26,10 +27,56 @@
     radial-gradient(circle at 63% 84%, rgb(104 216 255 / 38%) 1px, transparent 2px),
     linear-gradient(29deg, transparent 49.94%, rgb(104 196 248 / 7%) 50%, transparent 50.06%),
     linear-gradient(151deg, transparent 49.94%, rgb(104 196 248 / 6%) 50%, transparent 50.06%),
-    repeating-linear-gradient(90deg, transparent 0 119px, rgb(104 196 248 / 2%) 120px, transparent 121px);
+    repeating-linear-gradient(90deg, transparent 0 119px, rgb(104 196 248 / 3%) 120px, transparent 121px),
+    linear-gradient(112deg, transparent 28%, rgb(56 169 255 / 5%) 49%, transparent 66%);
+  background-size:
+    112% 112%,
+    112% 112%,
+    112% 112%,
+    112% 112%,
+    112% 112%,
+    112% 112%,
+    112% 112%,
+    112% 112%,
+    112% 112%,
+    160% 160%;
+  background-position:
+    0% 0%,
+    100% 100%,
+    20% 60%,
+    80% 10%,
+    10% 80%,
+    90% 25%,
+    0% 0%,
+    100% 100%,
+    0% 0%,
+    0% 50%;
   content: "";
   opacity: 0.58;
   pointer-events: none;
+  animation: vault-network-drift 42s ease-in-out infinite alternate;
+}
+
+.app-shell::after,
+.auth-page::after {
+  position: absolute;
+  top: 50%;
+  left: 67%;
+  z-index: 0;
+  width: clamp(250px, 34vw, 430px);
+  height: clamp(300px, 45vw, 510px);
+  background:
+    radial-gradient(ellipse, rgb(102 216 255 / 44%) 0 1px, transparent 2px) center 61% / 6px 6px no-repeat,
+    linear-gradient(180deg, rgb(109 222 255 / 42%), rgb(25 111 200 / 28%)) center 61% / 34px 28px no-repeat,
+    radial-gradient(ellipse at 50% 50%, transparent 0 12px, rgb(103 218 255 / 38%) 13px 14px, transparent 15px) center 52% / 38px 38px no-repeat,
+    linear-gradient(145deg, rgb(86 198 255 / 17%), rgb(22 91 169 / 5%) 52%, rgb(0 198 218 / 11%));
+  clip-path: polygon(50% 1%, 91% 17%, 87% 58%, 77% 76%, 50% 98%, 23% 76%, 13% 58%, 9% 17%);
+  content: "";
+  opacity: 0.68;
+  pointer-events: none;
+  filter: drop-shadow(0 0 30px rgb(52 169 255 / 22%));
+  transform: translate(-50%, -50%);
+  animation: vault-shield-pulse 11s ease-in-out infinite;
 }
 
 .sidebar {
@@ -1163,19 +1210,31 @@
 }
 
 .auth-page {
+  position: relative;
+  isolation: isolate;
   display: flex;
   min-height: 100vh;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   padding: 35px 20px;
-  background-color: #07152d;
-  background-image:
-    linear-gradient(125deg, rgb(3 10 26 / 72%), rgb(4 17 39 / 62%) 52%, rgb(3 10 28 / 72%)),
-    url('/images/image.png');
-  background-position: center, center;
-  background-repeat: no-repeat, no-repeat;
-  background-size: cover, cover;
+  background:
+    radial-gradient(ellipse at 78% 16%, rgb(37 115 220 / 30%), transparent 38%),
+    radial-gradient(ellipse at 16% 86%, rgb(0 177 216 / 14%), transparent 36%),
+    linear-gradient(132deg, #06142c 0%, #0a2650 52%, #07162f 100%);
+}
+
+.auth-page::after {
+  top: 48%;
+  left: 50%;
+  width: clamp(285px, 43vw, 470px);
+  height: clamp(350px, 55vw, 560px);
+  opacity: 0.8;
+}
+
+.auth-page > * {
+  position: relative;
+  z-index: 1;
 }
 
 .auth-brand {
@@ -1368,6 +1427,47 @@
   }
 }
 
+@keyframes vault-network-drift {
+  from {
+    background-position:
+      0% 0%,
+      100% 100%,
+      20% 60%,
+      80% 10%,
+      10% 80%,
+      90% 25%,
+      0% 0%,
+      100% 100%,
+      0% 0%,
+      0% 50%;
+  }
+  to {
+    background-position:
+      8% 5%,
+      92% 94%,
+      25% 55%,
+      75% 16%,
+      16% 73%,
+      84% 31%,
+      7% 3%,
+      94% 97%,
+      4% 0%,
+      100% 50%;
+  }
+}
+
+@keyframes vault-shield-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: translate(-50%, -50%) scale(0.98);
+  }
+  50% {
+    opacity: 0.82;
+    transform: translate(-50%, -50%) scale(1.02);
+  }
+}
+
 @media (max-width: 980px) {
   .sidebar {
     width: 215px;
@@ -1395,6 +1495,20 @@
 @media (max-width: 640px) {
   .app-shell::before {
     opacity: 0.38;
+  }
+
+  .app-shell::after {
+    top: 48%;
+    left: 57%;
+    width: 255px;
+    height: 310px;
+    opacity: 0.36;
+  }
+
+  .auth-page::after {
+    width: 290px;
+    height: 355px;
+    opacity: 0.62;
   }
 
   .app-shell {
@@ -1603,6 +1717,13 @@
   }
 
   .auth-loading::before {
+    animation: none;
+  }
+
+  .app-shell::before,
+  .app-shell::after,
+  .auth-page::before,
+  .auth-page::after {
     animation: none;
   }
 }
