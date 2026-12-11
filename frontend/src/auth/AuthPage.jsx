@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { DigitalFortressBackground } from '../components/DigitalFortressBackground.jsx'
 import { useAuth } from './auth-context.js'
 
 function BrandMark() {
@@ -75,6 +76,7 @@ export function AuthPage({ mode }) {
 
   return (
     <main className="auth-page">
+      <DigitalFortressBackground />
       <Link className="brand auth-brand" to="/" aria-label="TrustVault home">
         <BrandMark />
         <span>Trust<span className="brand-accent">Vault</span></span>
